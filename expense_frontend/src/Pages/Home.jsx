@@ -3,231 +3,207 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import SummaryCards from "../Components/SummaryCards";
 
-
-
 function Home() {
 
-    const [expenses, setExpenses] = useState([]);
+const [expenses, setExpenses] = useState([]);
+const [error, setError] = useState("");
+const [loading, setLoading] = useState(true);
 
-    const navigate = useNavigate();
+const navigate = useNavigate();
 
+useEffect(() => {
 
-    useEffect(() => {
-     console.log(`Here:${import.meta.env.VITE_API_URL}`);
-     console.log("API URL:", import.meta.env.VITE_API_URL);
+    const API_URL = import.meta.env.VITE_API_URL;
 
-        axios.get(`${import.meta.env.VITE_API_URL}/api/expenses`)
+    console.log("API URL:", API_URL);
 
-            .then((response) => {
+    if (!API_URL) {
+        setError("API URL is not configured.");
+        setLoading(false);
+        return;
+    }
 
-                setExpenses(response.data);
+    axios.get(`${API_URL}/api/expenses`)
 
-            })
+        .then((response) => {
 
-            .catch((error) => {
+            console.log("API Response:", response.data);
+            console.log("Number of expenses:", response.data.length);
 
-                console.log(error);
+            setExpenses(response.data);
 
-            });
+            setError("");
 
-    }, []);
+        })
 
+        .catch((error) => {
 
+            console.error("API Error:", error);
 
-    return (
+            console.error(
+                "Error response:",
+                error.response?.data
+            );
 
-        <div className="container mt-4">
+            setError(
+                error.response?.data?.message ||
+                error.message ||
+                "Unable to load expenses."
+            );
 
+        })
 
-            <h2 className="text-center mb-4">
-                Expense Tracker
-            </h2>
+        .finally(() => {
 
+            setLoading(false);
 
+        });
 
-            {/* Dashboard Cards */}
+}, []);
 
-            <SummaryCards expenses={expenses} />
-            
+return (
 
+    <div className="container mt-4">
 
+        <h2 className="text-center mb-4">
+            Expense Tracker
+        </h2>
 
+        {/* Loading Message */}
 
-            <div className="d-flex justify-content-between align-items-center mt-4">
-
-                <h3>
-                    Expense List
-                </h3>
-
-
-                <button
-
-                    className="btn btn-primary"
-
-                    onClick={() => navigate("/create")}
-
-                >
-
-                    + Add Expense
-
-                </button>
-
-
+        {loading && (
+            <div className="alert alert-info">
+                Loading expenses...
             </div>
+        )}
 
+        {/* Error Message */}
 
-            <br />
+        {error && (
+            <div className="alert alert-danger">
+                Unable to load expenses: {error}
+            </div>
+        )}
 
+        {/* Dashboard Cards */}
 
+        <SummaryCards expenses={expenses} />
 
-            <table className="table table-striped table-hover shadow">
+        {/* Expense List Heading */}
 
+        <div className="d-flex justify-content-between align-items-center mt-4">
 
-                <thead className="table-dark">
+            <h3>
+                Expense List
+            </h3>
+
+            <button
+                className="btn btn-primary"
+                onClick={() => navigate("/create")}
+            >
+                + Add Expense
+            </button>
+
+        </div>
+
+        <br />
+
+        {/* Expense Table */}
+
+        <table className="table table-striped table-hover shadow">
+
+            <thead className="table-dark">
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>Amount</th>
+
+                    <th>Description</th>
+
+                    <th>Date</th>
+
+                    <th>Category</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {!loading && !error && expenses.length === 0 && (
 
                     <tr>
-
-                        <th>
-                            Title
-                        </th>
-
-
-                        <th>
-                            Amount
-                        </th>
-
-
-                        <th>
-                            Description
-                        </th>
-
-
-                        <th>
-                            Date
-                        </th>
-
-
-                        <th>
-                            Category
-                        </th>
-
-
-                        <th>
-                            Action
-                        </th>
-
-
+                        <td colSpan="6" className="text-center">
+                            No expenses found.
+                        </td>
                     </tr>
 
+                )}
 
-                </thead>
-
-
-
-
-                <tbody>
-
-
-                    {
-
-                    [...expenses]
-        .sort((a, b) => b.id - a.id)
-.map((expense) => (
-
+                {[...expenses]
+                    .sort((a, b) => b.id - a.id)
+                    .map((expense) => (
 
                         <tr key={expense.id}>
-
 
                             <td>
                                 {expense.title}
                             </td>
 
-
-
                             <td>
                                 ${expense.amount}
                             </td>
-
-
 
                             <td>
                                 {expense.description}
                             </td>
 
-
-
                             <td>
                                 {expense.date}
                             </td>
-
-
 
                             <td>
                                 {expense.category}
                             </td>
 
-
-
                             <td>
 
-
                                 <button
-
                                     className="btn btn-warning btn-sm me-2"
-
                                     onClick={() =>
                                         navigate(`/edit/${expense.id}`)
                                     }
-
                                 >
-
                                     Edit
-
                                 </button>
 
-
-
                                 <button
-
                                     className="btn btn-danger btn-sm"
-
                                     onClick={() =>
                                         navigate(`/delete/${expense.id}`)
                                     }
-
                                 >
-
                                     Delete
-
                                 </button>
-
-
 
                             </td>
 
-
                         </tr>
 
+                    ))}
 
-                    ))
+            </tbody>
 
-                    }
+        </table>
 
+    </div>
 
-
-                </tbody>
-
-
-            </table>
-
-
-
-        </div>
-
-
-    );
+);
 
 }
-
 
 export default Home;
