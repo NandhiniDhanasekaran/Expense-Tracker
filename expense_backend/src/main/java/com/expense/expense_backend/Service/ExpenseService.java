@@ -36,11 +36,11 @@ public Expense updateExpense(Long id,Expense updatedexpense)
 	Expense expense=expenserepository.findById(id).orElse(null);
 	if(expense!=null) 
 	{
-		expense.settitle(updatedexpense.gettitle());
-		expense.setcategory(updatedexpense.getcategory());
-		expense.setdescription(updatedexpense.getdescription());
-		expense.setdate(updatedexpense.getdate());
-		expense.setamount(updatedexpense.getamount());
+		expense.settitle(updatedexpense.getTitle());
+		expense.setcategory(updatedexpense.getCategory());
+		expense.setdescription(updatedexpense.getDescription());
+		expense.setdate(updatedexpense.getDate());
+		expense.setamount(updatedexpense.getAmount());
 		return expenserepository.save(expense);
 	}
 	return null;

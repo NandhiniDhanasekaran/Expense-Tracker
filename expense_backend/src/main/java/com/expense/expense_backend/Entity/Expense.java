@@ -16,7 +16,7 @@ public class Expense {
    @Column(name="expense_date")
    private LocalDate date;
 
-   public long  getid()
+   public long  getId()
    {
 	   return id;
    }
@@ -27,7 +27,7 @@ public class Expense {
    }
    
    
-   public String  gettitle()
+   public String  getTitle()
    {
 	   return title;
    }
@@ -37,7 +37,7 @@ public class Expense {
 	   return this.title=title;
    }
    
-   public String  getdescription()
+   public String  getDescription()
    {
 	   return description;
    }
@@ -50,7 +50,7 @@ public class Expense {
    
    
 
-   public double getamount()
+   public double getAmount()
    {
 	   return amount;
    }
@@ -60,7 +60,7 @@ public class Expense {
 	   return this.amount=amount;
    }
    
-   public String getcategory()
+   public String getCategory()
 		   {
 			   return category;
 	   
@@ -73,7 +73,7 @@ public class Expense {
    }
    
    
-   public LocalDate getdate()
+   public LocalDate getDate()
    {
 	   return date;
    }
