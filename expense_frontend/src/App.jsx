@@ -7,7 +7,7 @@ import DeleteExpense from "./Pages/DeleteExpense";
 
 import Navbar from "./Components/Navbar";
 
-import Dashboard from "./Pages/Dashboard";
+import Dashboard from "./Pages/DashBoard";
 import Reports from "./Pages/Reports";
 
 import Login from "./Pages/Login";
