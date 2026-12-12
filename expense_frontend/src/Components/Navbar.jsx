@@ -1,68 +1,62 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function Navbar() {
-const handleLogout = () => {
 
-    localStorage.removeItem("user");
+    const navigate = useNavigate();
 
-    navigate("/login");
+    const handleLogout = () => {
+        localStorage.removeItem("user");
+        navigate("/login");
+    };
 
-};
-
-const navigate = useNavigate();
     return (
-        
+
         <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
 
             <div className="container">
 
-                <a className="navbar-brand" href="/">
+                <Link className="navbar-brand" to="/">
                     💰 Expense Tracker
-                </a>
-
+                </Link>
 
                 <div>
 
                     <ul className="navbar-nav">
 
                         <li className="nav-item">
-                            <a className="nav-link" href="/">
+                            <Link className="nav-link" to="/">
                                 Expenses
-                            </a>
+                            </Link>
                         </li>
 
-
                         <li className="nav-item">
-                            <a className="nav-link" href="/dashboard">
+                            <Link className="nav-link" to="/dashboard">
                                 Dashboard
-                            </a>
+                            </Link>
                         </li>
 
-
                         <li className="nav-item">
-                            <a className="nav-link" href="/reports">
+                            <Link className="nav-link" to="/reports">
                                 Reports
-                            </a>
+                            </Link>
                         </li>
 
                         <button
-    className="btn btn-danger"
-    onClick={handleLogout}
->
-    Logout
-</button>
+                            className="btn btn-danger"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
 
                     </ul>
-
-                    
 
                 </div>
 
             </div>
 
         </nav>
-    );
 
+    );
 }
 
 export default Navbar;
